@@ -1,0 +1,280 @@
+/* ============================
+   Pixel Portfolio — style.css
+   ============================ */
+
+
+:root{
+  --accent: #00ffd8;
+  --muted: rgba(255,255,255,0.08);
+  --panel: rgba(10,10,15,0.6);
+  --glass: rgba(18,18,24,0.6);
+}
+
+* { box-sizing: border-box; }
+
+html,body {
+  min-height:100%;
+  margin:0;
+  font-family: 'Press Start 2P', monospace;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background-color:#000;
+  color: #fff;
+}
+
+/* FULL SITE BACKGROUND - using the uploaded image path */
+body {
+  background-image: url('images/bg.png');
+  background-size: cover;            /* cover whole viewport */
+  background-repeat: no-repeat;
+  background-attachment: fixed;      /* stays while scrolling */
+  background-position: center center;
+  image-rendering: pixelated;        /* emphasize pixel look */
+}
+
+/* header / nav */
+.site-header {
+  width:100%;
+  position: fixed;
+  top:0;
+  left:0;
+  z-index: 50;
+  backdrop-filter: none;
+  padding: 10px 16px;
+}
+
+.nav {
+  display:flex;
+  justify-content:center;
+  gap: 18px;
+  background: rgba(0,0,0,0.45);
+  padding:10px 14px;
+  border: 3px solid rgba(255,255,255,0.06);
+  border-radius:6px;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.6);
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 8px 10px;
+  display:inline-block;
+  transition: transform .06s ease;
+}
+
+.nav-link:hover {
+  transform: translateY(-2px);
+  color: var(--accent);
+}
+
+/* Home hero */
+.home-section {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:64px; /* room for fixed nav */
+}
+
+.home-card {
+  text-align:center;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.35));
+  padding: 28px;
+  border-radius: 8px;
+  border: 3px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.6);
+  max-width:900px;
+  margin: 24px;
+}
+
+/* Titles (pixel look) */
+.pixel-title {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.6);
+}
+
+.accent { color: var(--accent); }
+
+.pixel-sub {
+  margin: 8px 0 16px;
+  font-size: 10px;
+  opacity: 0.95;
+}
+
+/* Pixel buttons */
+.pixel-btn {
+  display:inline-block;
+  text-decoration:none;
+  padding: 10px 16px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 3px solid rgba(255,255,255,0.12);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.6);
+  color: #fff;
+  margin: 6px;
+  cursor:pointer;
+  transition: transform .06s ease, box-shadow .06s ease;
+}
+
+/* ghost variation */
+.pixel-btn.ghost {
+  background: transparent;
+  border: 3px dashed rgba(255,255,255,0.08);
+}
+
+/* small variation for project links */
+.pixel-btn.small { padding: 6px 10px; font-size: 9px; }
+
+/* pressed effect */
+.pixel-btn:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* layout content */
+.content-section {
+  min-height:100vh;
+  padding: 120px 18px 60px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+/* glass panel used on subpages */
+.glass {
+  width:100%;
+  max-width:1000px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.36), rgba(0,0,0,0.2));
+  border: 3px solid rgba(255,255,255,0.06);
+  padding: 28px;
+  border-radius: 8px;
+  box-shadow: 0 8px 0 rgba(0,0,0,0.6);
+}
+
+/* section titles */
+.section-title {
+  margin:0 0 18px;
+  font-size: 13px;
+}
+
+/* About grid */
+.about-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 18px;
+}
+
+.about-item {
+  background: rgba(0,0,0,0.35);
+  padding:14px;
+  border-radius:6px;
+  border: 2px solid rgba(255,255,255,0.03);
+  
+}
+
+/* projects */
+.projects-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 18px;
+  align-items:start;
+}
+
+.project-card {
+  background: rgba(0,0,0,0.36);
+  padding: 12px;
+  border-radius:6px;
+  text-align:left;
+  border: 2px solid rgba(255,255,255,0.03);
+}
+
+.project-card img {
+  width:100%;
+  display:block;
+  border-radius:4px;
+  margin-bottom:10px;
+  image-rendering: pixelated;
+}
+
+/* contact form */
+.contact-form {
+  width:100%;
+  max-width:560px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.pixel-label { font-size:9px; margin-bottom:4px; }
+input, textarea {
+  font-family: inherit;
+  font-size: 11px;
+  padding:10px;
+  border-radius:6px;
+  border:2px solid rgba(255,255,255,0.04);
+  background: rgba(0,0,0,0.2);
+  color: #fff;
+  resize: vertical;
+}
+
+/* form message */
+.form-msg { margin-top:8px; font-size:10px; color: var(--accent); }
+
+/* responsive tweaks */
+@media (max-width:640px){
+  .nav { gap:10px; padding:8px; }
+  .nav-link { font-size:10px; padding:6px 8px; }
+  .pixel-title { font-size:16px; }
+  .home-card { padding:18px; }
+  .glass { padding:18px; }
+}
+
+.pixel-link {
+    font-family: 'Press Start 2P', cursive;
+    color: #ffffff;             /* makes the text white */
+    text-decoration: none;      /* removes underline */
+    font-size: 12px;
+    display: inline-block;
+    margin-top: 5px;
+
+    /* pixelated hover effect */
+    transition: 0.2s;
+}
+
+.pixel-link:hover {
+    color: #ff66c4;             /* pixel neon pink */
+    text-shadow: 0px 0px 6px #ff66c4;
+}
+.greeting-img{
+  width:100%;
+  display:block;
+  border-radius:4px;
+  margin-bottom:10px;
+  image-rendering: pixelated;
+
+}
+/* Make project descriptions readable */
+.project-card p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+  color: rgba(255,255,255,0.9);
+  margin: 8px 0 12px;
+}
+.about-grid p{
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: 0.3px;
+  color: rgba(255,255,255,0.9);
+  margin: 8px 0 12px;
+
+}

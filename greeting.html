@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Greeting Message</title>
+  <style>
+    body {
+      text-align: center;  
+    }
+
+    .greeting-img {
+      display: flex;
+      justify-content: center;  
+      margin-top: 15px;
+    }
+  </style>
+
+  <script>
+    function showGreeting() {
+      let greetings = ["Hello!", "Top of the morning to ya!", "Konichiwa!!!", "Namaste!!"];
+      let images = [
+        "images/cat1.jpg",
+        "images/cat2.jpg",
+        "images/cat3.jpg",
+        "images/cat4.jpg",
+      ];
+      let colors = ["lightblue", "lightgreen", "lightyellow", "lightpink"];
+
+      let g = Math.floor(Math.random() * greetings.length);
+      let i = Math.floor(Math.random() * images.length);
+      let c = Math.floor(Math.random() * colors.length);
+
+      document.body.style.backgroundColor = colors[c];
+      document.getElementById("message").innerHTML = greetings[g];
+      document.getElementById("pic").src = images[i];
+    }
+  </script>
+</head>
+<body>
+  <h2>Greeting Message</h2>
+  <button onclick="showGreeting()">Show Greeting</button>
+  <h3 id="message"></h3>
+  <article class="greeting-img">
+  <img id="pic" width="200" >  
+  </article>
+  
+</body>
+</html>
+

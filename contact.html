@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact | Pixel Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a href="index.html" class="nav-link">HOME</a>
+            <a href="about.html" class="nav-link">ABOUT</a>
+            <a href="projects.html" class="nav-link">PROJECTS</a>
+            <a href="contact.html" class="nav-link">CONTACT</a>
+        </nav>
+    </header>
+
+    <main class="content-section">
+        <section class="glass">
+            <h2 class="section-title">Stay in Contact!!!</h2>
+
+            <form id="contactForm" class="contact-form">
+                <label class="pixel-label">Name</label>
+                <input id="name" type="text" required>
+
+                <label class="pixel-label">Email</label>
+                <input id="email" type="email" required>
+
+                <label class="pixel-label">Got a message for me? </label>
+                <textarea id="message" rows="6" required></textarea>
+
+                <button class="pixel-btn" type="submit">SEND</button>
+                <p id="formMessage" class="form-msg" aria-live="polite"></p>
+
+        
+                
+                <label class="pixel-label">Here’s where to find me</label>
+
+                <a href="https://github.com/pragya-bansal" class="pixel-link" target="_blank"> GitHub: pragya-bansal</a>
+                <a href="mailto:pragyabansal@gmail.com" class="pixel-link"> Email: pragyabansal.2005@gmail.com</a>
+
+               
+            </form>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
